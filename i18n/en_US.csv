@@ -1,0 +1,44 @@
+"@username for the content creator / author.","@username for the content creator / author."
+"@username for the website used in the card footer.","@username for the website used in the card footer."
+Active,Active
+"Add NOINDEX / FOLLOW on category page other than page containing ?p= parameter","Add NOINDEX / FOLLOW on category page other than page containing ?p= parameter"
+"Add canonical / rel=""prev"" / rel=""next"" on category pagination","Add canonical / rel=""prev"" / rel=""next"" on category pagination"
+"Add canonical to cms page","Add canonical to cms page"
+App,App
+Bing,Bing
+"Brand Attribute","Brand Attribute"
+Canonical,Canonical
+Category,Category
+"Default Card Type","Default Card Type"
+"Default Creator / Author","Default Creator / Author"
+"Default Username for Site","Default Username for Site"
+"Display product canonical in this store if product exist in other store","Display product canonical in this store if product exist in other store"
+"Go to Home Page","Go to Home Page"
+Google,Google
+Home,Home
+Hreflang,Hreflang
+"Html Sitemap","Html Sitemap"
+"Locale Code","Locale Code"
+"Max depth","Max depth"
+"Meta Description","Meta Description"
+"Meta Robots","Meta Robots"
+"Meta Title","Meta Title"
+"Meta robots","Meta robots"
+Microdata,Microdata
+Pinterest,Pinterest
+Player,Player
+"Search Engine Optimization","Search Engine Optimization"
+"Site Verification Codes","Site Verification Codes"
+Sitemap,Sitemap
+Summary,Summary
+"Summary with large Image","Summary with large Image"
+"Twitter Card","Twitter Card"
+"Url Key","Url Key"
+"Use hreflang tags for stores from the same website only.","Use hreflang tags for stores from the same website only."
+"Use simple canonical for product in sitemap","Use simple canonical for product in sitemap"
+"Used for HrefLang tag, see <a href=""https://support.google.com/webmasters/answer/189077"" target=""_blank"">https://support.google.com/webmasters/answer/189077</a>. Can be like ""en"" or ""en_US"". if not set, the normal locale code will be used.","Used for HrefLang tag, see <a href=""https://support.google.com/webmasters/answer/189077"" target=""_blank"">https://support.google.com/webmasters/answer/189077</a>. Can be like ""en"" or ""en_US"". if not set, the normal locale code will be used."
+Yandex,Yandex
+https://help.pinterest.com/en/articles/confirm-your-website,https://help.pinterest.com/en/articles/confirm-your-website
+https://support.google.com/webmasters/answer/35179,https://support.google.com/webmasters/answer/35179
+https://www.bing.com/webmaster/help/how-to-verify-ownership-of-your-site-afcfefc6,https://www.bing.com/webmaster/help/how-to-verify-ownership-of-your-site-afcfefc6
+https://yandex.com/support/webmaster/service/rights.html#how-to,https://yandex.com/support/webmaster/service/rights.html#how-to
