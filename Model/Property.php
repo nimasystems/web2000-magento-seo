@@ -84,8 +84,13 @@ final class Property implements PropertyInterface
     public function setDescription(string $description)
     {
         $description = $this->getFilteredInput($description);
-        if (strlen($description) >= self::MAX_DESCRIPTION_LENGTH) {
-            $description = substr($description, 0, (self::MAX_DESCRIPTION_LENGTH - 4)) . ' ...';
+        // Multibyte-safe truncation: byte-based substr() cut Cyrillic
+        // descriptions mid-character, and the resulting invalid UTF-8 in the
+        // rendered meta made the full-page cache's json_encode throw — every
+        // page whose description passed 200 BYTES (~100 Cyrillic chars)
+        // 500'd with "Unable to serialize value. Malformed UTF-8".
+        if (mb_strlen($description) >= self::MAX_DESCRIPTION_LENGTH) {
+            $description = mb_substr($description, 0, (self::MAX_DESCRIPTION_LENGTH - 4)) . ' ...';
         }
         return $this->addProperty(
             'description',
