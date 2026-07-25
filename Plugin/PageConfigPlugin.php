@@ -43,6 +43,6 @@ class PageConfigPlugin
     {
         $localeCode = $this->scopeConfig->getValue('seo/hreflang/locale_code', 'stores')
             ?: $this->scopeConfig->getValue('general/locale/code', 'stores');
-        return str_replace('_', '-', strtolower($localeCode));
+        return str_replace('_', '-', strtolower((string) $localeCode));
     }
 }

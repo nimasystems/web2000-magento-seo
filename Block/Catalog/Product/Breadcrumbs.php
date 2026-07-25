@@ -112,7 +112,7 @@ class Breadcrumbs extends BaseBreadcrumbs
         /** @var Category $category */
         foreach ($categories as $category) {
             //first loop
-            if (!preg_match('/^1\/' . $rootCategoryId . '\//', $category->getPath())) {
+            if (!preg_match('/^1\/' . $rootCategoryId . '\//', (string) $category->getPath())) {
                 continue;
             }
             if (null === $finalCategory) {

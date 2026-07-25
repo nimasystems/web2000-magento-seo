@@ -67,7 +67,7 @@ class Breadcrumbs extends Template
             $breadcrumbBlock = $this->_layout->getBlock('breadcrumbs');
             if ($breadcrumbBlock && isset($breadcrumbBlock->getCacheKeyInfo()['crumbs'])) {
                 /** @var string[] $breadcrumbs */
-                $breadcrumbs = $this->json->unserialize(base64_decode($breadcrumbBlock->getCacheKeyInfo()['crumbs']));
+                $breadcrumbs = $this->json->unserialize(base64_decode((string) $breadcrumbBlock->getCacheKeyInfo()['crumbs']));
                 if (!empty($breadcrumbs)) {
                     /** @var string $code */
                     /** @var string[] $values */

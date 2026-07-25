@@ -229,7 +229,7 @@ final class Property implements PropertyInterface
     {
         $input = trim(strip_tags(str_replace(["\r\n", "\r", "\n"], "", $input)));
         $input = preg_replace('/\s+/', ' ', $input);
-        return htmlentities($input);
+        return htmlentities((string) $input);
     }
 
     private function resetValues(string $group = self::DEFAULT_GROUP)

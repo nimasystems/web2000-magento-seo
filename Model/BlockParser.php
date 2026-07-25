@@ -50,7 +50,7 @@ class BlockParser
             /** @var BlockInterface $cmsBlock */
             $cmsBlock = $this->blockRepository->getById($blockId);
 
-            return html_entity_decode($cmsBlock->getData('content')) ?? '';
+            return html_entity_decode((string) $cmsBlock->getData('content')) ?? '';
         } catch (Exception $e) {
             return '';
         }
