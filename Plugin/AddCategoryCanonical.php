@@ -81,8 +81,41 @@ class AddCategoryCanonical
         }
 
         $category = $productListBlock->getLayer()->getCurrentCategory();
+        $collection = $productListBlock->getLayer()->getProductCollection();
+
+        // This plugin runs on the controller, long before ListProduct::initToolbar
+        // configures the collection. Reading the pager below counts the collection,
+        // which executes the fulltext search and freezes its filters — at the
+        // DEFAULT page size/page/sort, silently discarding the visitor's toolbar
+        // selection (p / product_list_limit / order had no effect on the item set).
+        // Configure the toolbar first, exactly like ListProduct::configureToolbar
+        // will later, so the search executes with the real parameters and the later
+        // init is an idempotent re-application.
+        $orders = $productListBlock->getAvailableOrders();
+        if ($orders) {
+            $toolbarBlock->setAvailableOrders($orders);
+        }
+        $sort = $productListBlock->getSortBy();
+        if ($sort) {
+            $toolbarBlock->setDefaultOrder($sort);
+        }
+        $dir = $productListBlock->getDefaultDirection();
+        if ($dir) {
+            $toolbarBlock->setDefaultDirection($dir);
+        }
+        $modes = $productListBlock->getModes();
+        if ($modes) {
+            $toolbarBlock->setModes($modes);
+        }
+        $toolbarBlock->setCollection($collection);
+
+        // setLimit BEFORE setCollection — Pager::setCollection re-applies the
+        // pager's own limit, and an unconfigured pager falls back to the FIRST
+        // available limit, stomping the page size the toolbar just applied
+        // (Toolbar::getPagerHtml configures the pager the same way).
         $pagerBlock->setAvailableLimit($toolbarBlock->getAvailableLimit())
-            ->setCollection($productListBlock->getLayer()->getProductCollection());
+            ->setLimit($toolbarBlock->getLimit())
+            ->setCollection($collection);
 
         if ($this->categoryHelper->canUseCanonicalTag()) {
             $this->pageConfig->getAssetCollection()->remove($category->getUrl());
